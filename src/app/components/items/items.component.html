@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Mis Items</h3>
+    <button (click)="logout()" class="btn btn-danger btn-sm">Cerrar sesión</button>
+  </div>
+
+  <!-- Formulario de nuevo item -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5>Nuevo Item</h5>
+      <form (ngSubmit)="addItem()">
+        <input [(ngModel)]="newItem.title" name="title" placeholder="Título" class="form-control mb-2" required>
+        <textarea [(ngModel)]="newItem.description" name="description" placeholder="Descripción" class="form-control mb-2"></textarea>
+        <button type="submit" class="btn btn-primary">Agregar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lista de items -->
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td *ngIf="editingItem?.id !== item.id">{{ item.title }}</td>
+        <td *ngIf="editingItem?.id !== item.id">{{ item.description }}</td>
+
+        <td *ngIf="editingItem?.id === item.id">
+          <input [(ngModel)]="editingItem.title" name="editTitle" class="form-control mb-2">
+          <textarea [(ngModel)]="editingItem.description" name="editDesc" class="form-control mb-2"></textarea>
+        </td>
+
+        <td>
+          <button *ngIf="editingItem?.id !== item.id" (click)="startEdit(item)" class="btn btn-warning btn-sm me-2">Editar</button>
+          <button *ngIf="editingItem?.id !== item.id" (click)="deleteItem(item.id)" class="btn btn-danger btn-sm">Eliminar</button>
+          <button *ngIf="editingItem?.id === item.id" (click)="saveEdit()" class="btn btn-success btn-sm me-2">Guardar</button>
+          <button *ngIf="editingItem?.id === item.id" (click)="editingItem=null" class="btn btn-secondary btn-sm">Cancelar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
